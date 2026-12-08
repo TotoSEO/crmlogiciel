@@ -34,7 +34,7 @@ export const SITE = {
  * - DISCLOSURE_CLASSEMENTS : encadré en tête de chaque page qui déclare un
  *   classement (frontmatter `classement`), avant l'encart « En bref » ;
  * - DISCLOSURE_SITE : pied de page de toutes les pages.
- * Le détail figure sur /a-propos/#transparence et dans les mentions légales.
+ * Le détail figure sur /a-propos/#transparence.
  */
 export const DISCLOSURE_CLASSEMENTS =
   "Classement établi selon les critères décrits dans cet article. L'éditeur du site entretient des liens professionnels avec l'un des éditeurs de logiciels présentés.";

@@ -5,11 +5,12 @@
  * l'hébergeur Cloudflare, e-mails de contact). Aucun cookie de suivi ni mesure
  * d'audience. Mentions obligatoires : responsable, données, finalités, base
  * légale, destinataires, transferts, durées, droits, réclamation CNIL.
+ * Page utilitaire : non indexée (noindex) et absente du sitemap.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { INDEXABLE, absoluteUrl } from '../config/site';
+import { absoluteUrl } from '../config/site';
 import { organization, breadcrumbList, graph } from '../lib/schema';
 
 const crumbs = [{ label: 'Accueil', href: '/' }, { label: 'Politique de confidentialité' }];
@@ -23,7 +24,7 @@ const pageSchema = graph(
   title="Politique de confidentialité"
   description="Politique de confidentialité de crm-logiciel.fr : données traitées, finalités, durées, vos droits RGPD et contact. Un site sans suivi publicitaire."
   canonicalSlug="politique-de-confidentialite"
-  noindex={!INDEXABLE}
+  noindex
 >
   <Fragment slot="head">
     <JsonLd schema={pageSchema} />
