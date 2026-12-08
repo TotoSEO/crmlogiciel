@@ -288,6 +288,8 @@ export const CATALOGUE: Record<string, CrmClasse> = {
     monogram: 'Px',
     color: '#00a0b4',
     prix: 'De 35 € à 129 € par utilisateur et par mois, à partir de 5 utilisateurs',
+    hebergement:
+      "Deux régions d'hébergement, Europe et Amérique du Nord, sur des infrastructures dédiées chez OVH, selon l'éditeur",
   },
   zendesk: {
     id: 'zendesk',
@@ -354,6 +356,37 @@ export const CATALOGUE: Record<string, CrmClasse> = {
     monogram: 'Nm',
     color: '#0891b2',
     prix: 'Tarif non publié : sur demande auprès de l’éditeur',
+  },
+  yuman: {
+    id: 'yuman',
+    nom: 'Yuman',
+    editeur: 'Fourquarks',
+    origine: 'Belgique',
+    monogram: 'Yu',
+    color: '#4c6ef5',
+    prix: 'De 69 € (CORE) à 119 € (Agentique) par utilisateur et par mois, sans engagement',
+    hebergement:
+      "Serveurs en Irlande (Union européenne), selon l'éditeur ; option d'hébergement SecNumCloud",
+  },
+  synchroteam: {
+    id: 'synchroteam',
+    nom: 'Synchroteam',
+    editeur: 'Synchroteam (groupe Nomadia)',
+    origine: 'France',
+    monogram: 'Sy',
+    color: '#0c8599',
+    prix: 'Standard 39 €, Premium 64 € par utilisateur et par mois en annuel (49 € et 79 € au mois) ; première licence administrateur offerte, sans engagement',
+    hebergement: "Serveurs situés dans l'Union européenne, selon les conditions de l'éditeur",
+  },
+  organilog: {
+    id: 'organilog',
+    nom: 'Organilog',
+    editeur: 'Adalgo',
+    origine: 'France',
+    monogram: 'Og',
+    color: '#e67700',
+    prix: 'Basique gratuit ; Pro 19 €, Business 35 €, Premium 59 € HT par utilisateur et par mois en annuel (Pro 24 €, Business 45 € au mois)',
+    hebergement: "En France, chez OVHcloud, selon l'éditeur",
   },
 };
 

@@ -132,6 +132,11 @@ export const PAGES: PageNode[] = [
     label: "CRM pour l'agroalimentaire",
     cluster: 'meilleurs',
   },
+  {
+    slug: 'meilleurs-logiciels-intervention',
+    label: "Logiciels de gestion d'interventions",
+    cluster: 'meilleurs',
+  },
 
   // Transverse
   { slug: 'methodologie', label: 'Notre méthodologie', cluster: 'transverse' },
