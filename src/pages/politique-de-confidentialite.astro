@@ -2,13 +2,14 @@
 /**
  * /politique-de-confidentialite/ — information RGPD (art. 13).
  * Site statique sans inscription : traitements minimaux (journaux techniques via
- * l'hébergeur Cloudflare, e-mails de contact). Aucun cookie de suivi ni mesure
- * d'audience. Mentions obligatoires : responsable, données, finalités, base
+ * l'hébergeur Cloudflare, e-mails de contact, mesure d'audience sans cookie et
+ * exemptée de consentement, avec bouton d'opposition). Mentions obligatoires : responsable, données, finalités, base
  * légale, destinataires, transferts, durées, droits, réclamation CNIL.
  * Page utilitaire : non indexée (noindex) et absente du sitemap.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import OptOut from '../components/OptOut.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { absoluteUrl } from '../config/site';
 import { organization, breadcrumbList, graph } from '../lib/schema';
@@ -33,7 +34,7 @@ const pageSchema = graph(
   <div class="container legal">
     <Breadcrumb crumbs={crumbs} />
     <h1 class="legal__title">Politique de confidentialité</h1>
-    <p class="legal__updated is-data">Dernière mise à jour : 12 octobre 2026</p>
+    <p class="legal__updated is-data">Dernière mise à jour : 8 décembre 2026</p>
 
     <div class="prose">
       <p>
@@ -60,6 +61,13 @@ const pageSchema = graph(
           <em>Base légale : intérêt légitime</em> (sécurité et bon fonctionnement du service).
         </li>
         <li>
+          <strong>Mesure d'audience</strong> : page consultée, site ou moteur d'origine de la visite,
+          pays (déduit de la connexion, sans conserver l'adresse IP), type d'appareil, temps
+          d'affichage de la page et clics vers d'autres sites, pour établir des statistiques
+          anonymes de fréquentation. <em>Base légale : intérêt légitime</em> (connaître et améliorer
+          l'audience du site). Détails et opposition dans la section « Mesure d'audience » ci-dessous.
+        </li>
+        <li>
           <strong>Échanges par e-mail</strong> : si vous écrivez à contact@crm-logiciel.fr, votre adresse
           et le contenu de votre message sont traités uniquement pour répondre à votre demande. <em
             >Base légale : intérêt légitime ou consentement.</em
@@ -70,6 +78,21 @@ const pageSchema = graph(
         Le <a href="/test-connaissance-crm/">test de connaissances CRM</a> fonctionne entièrement dans
         votre navigateur : vos réponses et votre score ne sont ni transmis ni enregistrés sur un serveur.
       </p>
+
+      <h2>Mesure d'audience</h2>
+      <p>
+        Le site mesure sa fréquentation avec un outil interne, sans cookie et sans identifiant :
+        aucune adresse IP n'est conservée, aucun profil n'est constitué et les données ne sont
+        jamais croisées avec d'autres traitements ni transmises à des tiers. Elles sont stockées
+        chez notre hébergeur Cloudflare (Workers Analytics Engine) et conservées trois mois. Pour
+        distinguer une nouvelle visite, votre navigateur garde l'heure de la dernière page vue dans
+        le stockage de session de l'onglet, effacé à sa fermeture.
+      </p>
+      <p>
+        Conformément aux lignes directrices de la CNIL, cette mesure d'audience est exemptée de
+        consentement. Vous pouvez néanmoins vous y opposer à tout moment pour ce navigateur :
+      </p>
+      <OptOut />
 
       <h2>Cookies</h2>
       <p>
@@ -85,7 +108,7 @@ const pageSchema = graph(
         techniques, agissant pour notre compte :
       </p>
       <ul>
-        <li><strong>Cloudflare, Inc.</strong> : hébergement, sécurité et distribution du site ;</li>
+        <li><strong>Cloudflare, Inc.</strong> : hébergement, sécurité et distribution du site, stockage des statistiques de fréquentation ;</li>
         <li>le service de messagerie utilisé pour recevoir et traiter les e-mails de contact.</li>
       </ul>
 
@@ -102,6 +125,7 @@ const pageSchema = graph(
           Données techniques et journaux : conservées de façon limitée par l'hébergeur, le temps
           nécessaire à la sécurité et au diagnostic.
         </li>
+        <li>Statistiques de fréquentation : conservées trois mois.</li>
         <li>
           E-mails de contact : conservés le temps de traiter votre demande, puis supprimés ou
           archivés (au plus tard trois ans après le dernier échange).

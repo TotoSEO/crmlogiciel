@@ -47,6 +47,39 @@ public/
 | `npm run check`   | Vérification TypeScript (`astro check`) |
 | `npm run format`  | Formatage Prettier                      |
 
+## Statistiques (mesure d'audience et robots IA)
+
+Mesure interne, sans cookie ni service tiers, exemptée de consentement (voir la
+politique de confidentialité, qui propose aussi un bouton d'opposition).
+
+- **Navigateur** (`src/components/Analytics.astro`) : page vue, source de la visite
+  (référent et `utm_source`), temps d'affichage réel de la page, clics vers d'autres
+  sites. Envoi en `POST /api/p` ; aucun identifiant, la visite tient dans le
+  `sessionStorage` de l'onglet (30 minutes d'inactivité = nouvelle visite).
+- **Worker** (`worker/stats.js`) : reçoit ces événements et note lui-même le passage
+  des robots sur les pages, `robots.txt`, `llms.txt` et `sitemap.xml`, classés par
+  rôle : lecture en direct pour répondre (ChatGPT-User, Claude-User,
+  Perplexity-User…), indexation pour les réponses IA (OAI-SearchBot,
+  Claude-SearchBot, PerplexityBot…), entraînement (GPTBot, ClaudeBot, CCBot…) et
+  moteurs de recherche classiques.
+- **Stockage** : Workers Analytics Engine, jeu de données `crmlogiciel_stats`
+  (binding `STATS` dans `wrangler.jsonc`, créé automatiquement à la première
+  écriture, données conservées trois mois).
+- **Tableau de bord** : `https://crm-logiciel.fr/stats/` (`worker/dashboard.js`),
+  onglets Audience, Pages, Clics sortants et IA, sur 7, 30 ou 90 jours.
+
+Mise en service du tableau de bord (une fois), dans Cloudflare > Workers & Pages >
+`crmlogiciel` > Paramètres > Variables et secrets, en type **Secret** :
+
+| Secret           | Valeur                                                                     |
+| ---------------- | -------------------------------------------------------------------------- |
+| `STATS_PASSWORD` | Mot de passe du tableau de bord (long et aléatoire ; identifiant libre)    |
+| `CF_ACCOUNT_ID`  | Identifiant du compte Cloudflare                                           |
+| `CF_API_TOKEN`   | Jeton d'API personnalisé, permission _Account > Account Analytics > Read_ |
+
+Tant que `STATS_PASSWORD` n'existe pas, `/stats/` renvoie la page 404. Les
+statistiques sont collectées dès le déploiement, même sans ces secrets.
+
 ## Roadmap
 
 Le développement suit `Roadmap-developpement-crm-logiciel.md`, phase par phase.

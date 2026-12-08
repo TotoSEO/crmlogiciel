@@ -7,6 +7,8 @@
   // requete avant les assets (necessaire pour inspecter la query string).
   // NB : ce n'est PAS l'adaptateur SSR @astrojs/cloudflare (a ne pas reintroduire) ;
   // aucun binding KV/Images, le site reste 100 % statique.
+  // Le Worker recoit aussi la mesure d'audience sans cookie (POST /api/p), note le
+  // passage des robots IA et sert le tableau de bord prive /stats/ (voir README).
   "name": "crmlogiciel",
   "main": "./worker/index.js",
   "compatibility_date": "2026-06-13",
@@ -18,5 +20,11 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  // Mesure d'audience et robots IA : Workers Analytics Engine. Le jeu de donnees
+  // est cree automatiquement a la premiere ecriture (conservation : trois mois).
+  "analytics_engine_datasets": [{ "binding": "STATS", "dataset": "crmlogiciel_stats" }],
+  // Garde les variables ajoutees dans le tableau de bord Cloudflare lors des deploiements
+  // (STATS_PASSWORD, CF_ACCOUNT_ID, CF_API_TOKEN, a declarer de preference en secrets).
+  "keep_vars": true
 }

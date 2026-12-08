@@ -9,6 +9,7 @@ import '../styles/global.css';
 import Head from '../components/Head.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -80,5 +81,7 @@ const {
       <slot />
     </main>
     {chrome && <Footer />}
+    {/* Mesure d'audience sans cookie (voir la politique de confidentialité). */}
+    <Analytics />
   </body>
 </html>

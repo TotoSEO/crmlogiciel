@@ -1,0 +1,77 @@
+---
+/**
+ * Opposition à la mesure d'audience pour ce navigateur (politique de confidentialité).
+ * Enregistre « cl_optout » = « 1 » dans le localStorage, lu par Analytics.astro.
+ * Sans JavaScript, la mesure ne fonctionne pas non plus : le bouton reste masqué.
+ */
+---
+
+<div class="optout" hidden>
+  <p class="optout__state" aria-live="polite"></p>
+  <button type="button" class="optout__btn"></button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.optout').forEach((box) => {
+    const state = box.querySelector<HTMLElement>('.optout__state');
+    const btn = box.querySelector<HTMLButtonElement>('.optout__btn');
+    if (!state || !btn) return;
+    const read = () => {
+      try {
+        return localStorage.getItem('cl_optout') === '1';
+      } catch {
+        return false;
+      }
+    };
+    const render = () => {
+      const off = read();
+      state.textContent = off
+        ? 'Vos visites ne sont pas comptabilisées sur ce navigateur.'
+        : 'Vos visites sont comptabilisées de façon anonyme.';
+      btn.textContent = off ? 'Être à nouveau comptabilisé' : 'Ne plus être comptabilisé';
+    };
+    btn.addEventListener('click', () => {
+      try {
+        if (read()) localStorage.removeItem('cl_optout');
+        else localStorage.setItem('cl_optout', '1');
+      } catch {
+        state.textContent = "Votre navigateur bloque l'enregistrement de ce choix.";
+        return;
+      }
+      render();
+    });
+    render();
+    box.hidden = false;
+  });
+</script>
+
+<style>
+  .optout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-block: var(--space-4) var(--space-6);
+    padding: var(--space-4);
+    border: var(--rule-hair) solid var(--border-default);
+    border-radius: var(--radius-md);
+  }
+  .optout__state {
+    margin: 0;
+    flex: 1 1 16rem;
+  }
+  .optout__btn {
+    padding: var(--space-2) var(--space-4);
+    border: var(--rule-hair) solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--surface-card);
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--text-body);
+    cursor: pointer;
+  }
+  .optout__btn:hover {
+    border-color: var(--blue);
+    color: var(--blue-ink);
+  }
+</style>
